@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fake Crime Profile — Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0b0320;
+      --accent:#8b2cff;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --text: #e9e7ff;
+      --muted: rgba(233,231,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(75,0,130,0.24), transparent 10%),
+                  radial-gradient(900px 600px at 90% 80%, rgba(138,43,226,0.18), transparent 10%),
+                  var(--bg1);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow:auto;
+    }
+
+    /* subtle animated wavy overlay to mimic fluid pattern */
+    .wavy {
+      position:fixed;
+      inset:0;
+      z-index:0;
+      opacity:0.14;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(140,50,255,0.06), transparent 10%),
+        radial-gradient(circle at 80% 70%, rgba(60,0,120,0.06), transparent 10%);
+      mask-image: repeating-linear-gradient(45deg, rgba(0,0,0,1) 0 1px, rgba(0,0,0,0) 1px 5px);
+      animation: floaty 12s linear infinite;
+      filter: blur(18px) saturate(150%);
+    }
+    @keyframes floaty{ 0%{transform:translateY(0)}50%{transform:translateY(18px)}100%{transform:translateY(0)} }
+
+    /* card container */
+    .card {
+      position:relative;
+      width:680px;
+      max-width:calc(100% - 48px);
+      z-index:1;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      padding:32px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 40px rgba(139,44,255,0.06) inset;
+      border: 1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px) saturate(120%);
+      overflow:hidden;
+    }
+
+    .header {
+      text-align:center;
+      margin-bottom:18px;
+    }
+    .icons {
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-bottom:10px;
+      opacity:0.95;
+    }
+    .icon {
+      width:18px;height:18px;
+      display:inline-grid;place-items:center;
+      filter: drop-shadow(0 2px 6px rgba(139,44,255,0.18));
+      color:var(--accent);
+    }
+
+    h1 {
+      margin:6px 0 6px 0;
+      font-weight:700;
+      letter-spacing:0.6px;
+      font-size:28px;
+    }
+    .quote {
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+      max-width:520px;
+      margin: 8px auto 12px auto;
+      text-align:center;
+    }
+
+    /* joined line */
+    .joined { text-align:center; font-size:13px; color:rgba(233,231,255,0.55); margin-bottom:18px; }
+
+    /* content blocks */
+    .block {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      margin-bottom:16px;
+      border:1px solid rgba(255,255,255,0.025);
+      display:flex;
+      gap:16px;
+      align-items:center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+
+    .block .x {
+      width:56px;height:56px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg, rgba(139,44,255,0.06), rgba(0,0,0,0.06));
+      border:1px solid rgba(139,44,255,0.06);
+      font-weight:700;color:var(--accent);
+      font-size:24px;
+    }
+    .block .text { flex:1; font-weight:600; color:var(--text); }
+    .sub { font-size:13px; color:var(--muted); font-weight:500; margin-top:6px; }
+
+    /* simplified avatar (no external image) */
+    .avatar {
+      width:56px;height:56px;border-radius:50%;
+      background: linear-gradient(180deg, rgba(139,44,255,0.12), rgba(0,0,0,0.12));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;color:var(--accent);
+      flex-shrink:0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+    }
+    .controls { flex:1; }
+    .title { font-weight:700; font-size:16px; }
+    .time-row { display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px }
+
+    /* small helpers */
+    a.link { color:var(--accent); text-decoration:none; font-weight:700; }
+    .muted-small { color:var(--muted); font-size:13px }
+    @media (max-width:720px){
+      .card{ padding:20px }
+      h1{ font-size:22px }
+    }
+  </style>
+</head>
+<body>
+  <div class="wavy" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-label="Fake Crime Profil">
+    <header class="header">
+      <div class="icons" aria-hidden="true">
+        <!-- a few simple SVG icons -->
+        <span class="icon">💎</span>
+        <span class="icon">🔐</span>
+        <span class="icon">🕵️</span>
+        <span class="icon">⚖️</span>
+        <span class="icon">🧩</span>
+        <span class="icon">🕸️</span>
+      </div>
+
+      <h1>pr1me</h1>
+
+      <div class="quote">„Wenn dir Frau mir beim Fernsehen gucken die Sicht versperrt wird, die Sache mit 'nem Tritt ins Gesicht geklärt.“</div>
+
+    </header>
+
+    <!-- server not found -->
+    <section class="block" id="server-block" aria-live="polite">
+      <div class="x">✕</div>
+      <div class="text">
+        <div>Server Not Found</div>
+        <div class="sub">Please check if the Discord Server Invite is valid!</div>
+      </div>
+    </section>
+
+    <!-- simplified info block (kein Bild, kein Audio, keine Promo) -->
+    <section class="block" aria-label="Info">
+      <div class="avatar" role="img" aria-label="Avatar">P</div>
+      <div class="text">
+        <div style="font-weight:800">Profil</div>
+        <div class="sub">Dies ist ein Fake-Crime-Profil. Passe Texte und Hinweise nach Bedarf an.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Fake "check invite" function (bleibt erhalten)
+    function checkInvite(inviteCode){
+      const block = document.getElementById('server-block');
+      block.querySelector('.x').textContent = '⏳';
+      block.querySelector('.text div').textContent = 'Checking invite...';
+      setTimeout(()=>{
+        const valid = Math.random() > 0.65;
+        if(valid){
+          block.querySelector('.x').textContent = '✓';
+          block.querySelector('.text div').textContent = 'Server Found — join link is valid';
+          block.querySelector('.sub').textContent = 'discord.gg/' + inviteCode;
+        } else {
+          block.querySelector('.x').textContent = '✕';
+          block.querySelector('.text div').textContent = 'Server Not Found';
+          block.querySelector('.sub').textContent = 'Please check if the Discord Server Invite is valid!';
+        }
+      }, 900);
+    }
+
+    // Simulate a check
+    checkInvite('fake-crime');
+  </script>
+</body>
+</html>
